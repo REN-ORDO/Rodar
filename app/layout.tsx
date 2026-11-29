@@ -19,7 +19,11 @@ export const metadata: Metadata = {
   description: "Encuentra tu próxima bicicleta para comprar o alquilar.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="es" className={`${inter.variable} ${spaceGrotesk.variable}`}>
       <body>{children}</body>
