@@ -1,6 +1,7 @@
 import { esUnoDe } from "./estados";
 import { pluralizarCantidad } from "./formato";
 import type { Pedido } from "./pedido";
+import type { RolDeUsuario } from "./perfil";
 import type { Reserva } from "./reserva";
 import type { EstadoDeUnidad } from "./unidadDeAlquiler";
 
@@ -47,6 +48,13 @@ export type UnidadDeAdmin = {
   etiqueta: string;
   nombreDelProducto: string;
   estado: EstadoDeUnidad;
+};
+
+export type UsuarioDeAdmin = {
+  id: string;
+  nombreCompleto: string;
+  correo: string;
+  rol: RolDeUsuario;
 };
 
 /** Filtro de la lista de inventario: cada opción responde a una pregunta del administrador. */

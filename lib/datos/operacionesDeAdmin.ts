@@ -18,7 +18,8 @@ type FuncionDeAdmin =
   | "admin_cambiar_estado_de_reserva"
   | "admin_cambiar_estado_de_unidad"
   | "admin_cambiar_existencias"
-  | "admin_cambiar_publicacion";
+  | "admin_cambiar_publicacion"
+  | "admin_cambiar_rol";
 
 const MENSAJE_SIN_PERMISO = traducirErrorDeAdmin("sin_permiso");
 

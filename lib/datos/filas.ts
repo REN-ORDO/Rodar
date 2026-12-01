@@ -106,6 +106,15 @@ export type FilaDeReservaConDetalle = FilaDeReserva & {
 
 export type FilaDeUnidadConProducto = FilaDeUnidadDeAlquiler & { productos: { nombre: string } | null };
 
+/** Fila que devuelve la función SQL admin_listar_usuarios (el correo viene de auth.users). */
+export type FilaDeUsuarioDeAdmin = {
+  id: string;
+  nombre_completo: string;
+  correo: string | null;
+  rol: RolDeUsuario;
+  creado_en: string;
+};
+
 /** Fila única que devuelve la función SQL admin_obtener_indicadores. */
 export type FilaDeIndicadores = {
   ventas_del_mes_cop: number;

@@ -6,6 +6,7 @@ import {
   type PedidoDeAdmin,
   type ReservaDeAdmin,
   type UnidadDeAdmin,
+  type UsuarioDeAdmin,
 } from "@/lib/dominio/administracion";
 import type { EstadoDePedido } from "@/lib/dominio/pedido";
 import type { Producto } from "@/lib/dominio/producto";
@@ -16,6 +17,7 @@ import type {
   FilaDeProducto,
   FilaDeReservaConDetalle,
   FilaDeUnidadConProducto,
+  FilaDeUsuarioDeAdmin,
 } from "./filas";
 import {
   traducirIndicadores,
@@ -23,6 +25,7 @@ import {
   traducirProducto,
   traducirReservaDeAdmin,
   traducirUnidadDeAdmin,
+  traducirUsuarioDeAdmin,
 } from "./traductores";
 
 /**
@@ -47,6 +50,17 @@ export async function obtenerIndicadoresDelPanel(): Promise<IndicadoresDelPanel>
   if (!fila) throw new Error("No se pudieron calcular los indicadores: la base no devolvió datos.");
 
   return traducirIndicadores(fila);
+}
+
+export async function listarUsuariosParaAdmin(): Promise<UsuarioDeAdmin[]> {
+  const supabase = await crearClienteDeServidor();
+  const { data, error } = await supabase.rpc("admin_listar_usuarios");
+
+  if (error) throw new Error(`No se pudieron leer los usuarios: ${error.message}`);
+
+  // Como en los indicadores: la función devuelve una tabla y el cliente sin tipos la entrega como any.
+  const filas: FilaDeUsuarioDeAdmin[] = data ?? [];
+  return filas.map(traducirUsuarioDeAdmin);
 }
 
 /** Todos los productos, publicados o no. La búsqueda y los filtros se aplican después, en lib/dominio. */

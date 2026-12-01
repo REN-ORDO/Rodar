@@ -35,6 +35,8 @@ export const CAMPOS_DEL_ADMIN = {
   UNIDAD_ID: "unidadId",
   RESERVA_ID: "reservaId",
   NUEVO_ESTADO: "nuevoEstado",
+  USUARIO_ID: "usuarioId",
+  NUEVO_ROL: "nuevoRol",
   BUSQUEDA: "busqueda",
   FILTRO: "filtro",
   ESTADO: "estado",

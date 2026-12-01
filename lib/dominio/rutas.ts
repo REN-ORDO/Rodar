@@ -17,6 +17,7 @@ export const RUTAS = {
   adminInventario: "/admin/inventario",
   adminVentas: "/admin/ventas",
   adminReservas: "/admin/reservas",
+  adminUsuarios: "/admin/usuarios",
 } as const;
 
 export function rutaDeBicicleta(slug: string): string {

@@ -16,6 +16,7 @@ import type {
   FilaDeReservaConBicicleta,
   FilaDeReservaConDetalle,
   FilaDeUnidadConProducto,
+  FilaDeUsuarioDeAdmin,
   NombreDeCliente,
 } from "./filas";
 import type { DetalleDeReserva } from "@/lib/dominio/alquilerReserva";
@@ -24,6 +25,7 @@ import type {
   PedidoDeAdmin,
   ReservaDeAdmin,
   UnidadDeAdmin,
+  UsuarioDeAdmin,
 } from "@/lib/dominio/administracion";
 import type { PedidoDetallado } from "@/lib/dominio/pedidoDetallado";
 import type { Producto } from "@/lib/dominio/producto";
@@ -35,6 +37,8 @@ import type { Perfil } from "@/lib/dominio/perfil";
 const NOMBRE_SI_FALTA_EL_PERFIL = "Cliente sin nombre";
 const ETIQUETA_SI_FALTA_LA_UNIDAD_EN_ADMIN = "Unidad sin etiqueta";
 const NOMBRE_SI_FALTA_EL_PRODUCTO_EN_ADMIN = "";
+const NOMBRE_SI_EL_USUARIO_NO_TIENE_NOMBRE = "Sin nombre";
+const CORREO_SI_EL_USUARIO_NO_TIENE_CORREO = "Sin correo";
 
 /** Lo que ve el cliente en su reserva si no se puede leer la bicicleta o la unidad asignada. */
 const NOMBRE_SI_NO_SE_PUEDE_LEER_LA_BICICLETA = "Bicicleta Rodar";
@@ -168,6 +172,15 @@ export function traducirUnidadDeAdmin(fila: FilaDeUnidadConProducto): UnidadDeAd
     etiqueta: fila.etiqueta,
     nombreDelProducto: fila.productos?.nombre ?? NOMBRE_SI_FALTA_EL_PRODUCTO_EN_ADMIN,
     estado: fila.estado,
+  };
+}
+
+export function traducirUsuarioDeAdmin(fila: FilaDeUsuarioDeAdmin): UsuarioDeAdmin {
+  return {
+    id: fila.id,
+    nombreCompleto: fila.nombre_completo || NOMBRE_SI_EL_USUARIO_NO_TIENE_NOMBRE,
+    correo: fila.correo || CORREO_SI_EL_USUARIO_NO_TIENE_CORREO,
+    rol: fila.rol,
   };
 }
 
