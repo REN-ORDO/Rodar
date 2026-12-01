@@ -1,23 +1,29 @@
-import estilos from "./Encabezado.module.css";
+import Contenedor from "@/app/components/ui/Contenedor";
+import Logotipo from "@/app/components/ui/Logotipo";
+import BotonDelCarrito from "./carrito/BotonDelCarrito";
+import EnlaceDeNavegacion from "./EnlaceDeNavegacion";
+import MenuMovil from "./MenuMovil";
+import { ENLACES_DEL_MENU } from "./enlacesDelMenu";
 
 export default function Encabezado() {
   return (
-    <header>
-      <div className={`contenedor barra ${estilos.contenido}`}>
-        <a className="marca" href="#inicio" aria-label="Rodar, inicio">
-          <svg aria-hidden="true" viewBox="0 0 100 60" fill="none" stroke="currentColor" strokeWidth="8">
-            <circle cx="33" cy="30" r="22" strokeDasharray="110 28" transform="rotate(-35 33 30)" />
-            <circle cx="65" cy="30" r="22" strokeDasharray="110 28" transform="rotate(145 65 30)" />
-            <path d="M33 30H65" />
-          </svg>
-          rodar.
-        </a>
+    <header className="border-b border-concreto">
+      <Contenedor className="flex items-center justify-between gap-4 py-3">
+        <Logotipo />
 
-        <nav className={estilos.navegacion} aria-label="Navegación principal">
-          <a href="#bicicletas">Comprar</a>
-          <a href="#alquiler">Alquilar</a>
+        <nav aria-label="Navegación principal" className="hidden items-center gap-8 md:flex">
+          {ENLACES_DEL_MENU.map((enlace) => (
+            <EnlaceDeNavegacion key={enlace.href} href={enlace.href}>
+              {enlace.texto}
+            </EnlaceDeNavegacion>
+          ))}
         </nav>
-      </div>
+
+        <div className="flex items-center gap-1">
+          <BotonDelCarrito />
+          <MenuMovil enlaces={ENLACES_DEL_MENU} />
+        </div>
+      </Contenedor>
     </header>
   );
 }

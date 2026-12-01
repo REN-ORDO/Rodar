@@ -1,79 +1,172 @@
-* {
-  box-sizing: border-box;
+@import "tailwindcss";
+
+/*
+  TOKENS DE MARCA: se definen una sola vez aquí y se usan como utilidades
+  (bg-lima, text-carbon, rounded-tarjeta, min-h-objetivo, max-w-contenido...).
+  Los componentes no llevan hexadecimales ni píxeles sueltos.
+*/
+@theme {
+  /* Colores de marca */
+  --color-lima: #d4fa38; /* acento: siempre con texto carbón, nunca blanco */
+  --color-carbon: #151515; /* texto principal y fondos oscuros */
+  --color-carbon-claro: #36392b; /* resplandor detrás de la bici del hero */
+  --color-tiza: #f5f5f0; /* fondo de la página */
+  --color-concreto: #e5e5e0; /* separadores y bordes */
+  --color-asfalto: #54544e; /* texto secundario (contraste AA sobre tiza) */
+
+  /* Colores de estado. Siempre van acompañados de icono y texto. */
+  --color-exito: #1f6b2e;
+  --color-exito-suave: #e3f4e6;
+  --color-error: #b3261e;
+  --color-error-suave: #fbe9e7;
+  --color-aviso: #8a5a00;
+  --color-aviso-suave: #fff1d6;
+  --color-informacion: #1f4f8a;
+  --color-informacion-suave: #e3edf9;
+
+  /* Tamaños fluidos de títulos grandes */
+  --text-titular: clamp(2.5rem, 5vw, 4.75rem);
+  --text-portada: clamp(3rem, 7vw, 6.5rem);
+  --text-titulo-tarjeta: 1.75rem;
+
+  /* Radios: 8 px controles, 12 px tarjetas */
+  --radius-control: 8px;
+  --radius-tarjeta: 12px;
+
+  /*
+    Espaciado: se usa la escala de Tailwind (4 px por unidad: 1, 2, 3, 4, 6, 8,
+    12, 16 = 4/8/12/16/24/32/48/64 px). Solo se añaden medidas con nombre.
+  */
+  --spacing-objetivo: 2.75rem; /* 44 px: tamaño mínimo de todo control táctil */
+  --spacing-margen-pagina: clamp(1rem, 4vw, 3rem);
+  --spacing-seccion: clamp(3rem, 7vw, 6rem);
+  --spacing-banda: clamp(2.25rem, 6vw, 4.5rem);
+  --spacing-portada: clamp(3rem, 8vw, 7rem);
+
+  /* Anchos máximos incluyen el margen: 1296 px = 1200 px de contenido + 2 × 48 px */
+  --container-contenido: 81rem;
+  --container-amplio: 90rem; /* 1440 px */
+  /* Ancho del modal: 32 rem, pero nunca más que la pantalla menos 16 px de aire a cada lado. */
+  --width-modal: min(32rem, calc(100% - 2rem));
+  /* Ancho máximo de los textos cortos de portada (lema, subtítulo). */
+  --container-texto-corto: 34ch;
+  /* Alto de la banda de la bajada (parallax): fluido, en escritorio y en móvil. */
+  --spacing-bajada: clamp(25.625rem, 68svh, 41.25rem);
+  --spacing-bajada-movil: clamp(23.125rem, 58svh, 33.125rem);
 }
 
-body, h1, h2, h3, p {
-  margin: 0;
+/* Tipografía. Las variables --fuente-* las define next/font en layout.tsx;
+   con "inline" la utilidad las resuelve donde se usa (font-titulos, font-cuerpo). */
+@theme inline {
+  --font-titulos: var(--fuente-titulos), sans-serif;
+  --font-cuerpo: var(--fuente-cuerpo), sans-serif;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+/*
+  Control de rango de dos tiradores (precio del catálogo): dos <input type="range">
+  apilados. Se ocultan la pista y el clic sobre el input; solo los tiradores
+  reciben el puntero. Los pseudo-elementos del tirador no se pueden expresar con
+  utilidades de Tailwind sin repetirlos en cada input.
+*/
+@layer components {
+  .control-de-rango {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    appearance: none;
+    background: transparent;
+    pointer-events: none;
+  }
+
+  .control-de-rango::-webkit-slider-runnable-track {
+    height: var(--spacing-objetivo);
+    background: transparent;
+  }
+
+  .control-de-rango::-moz-range-track {
+    background: transparent;
+  }
+
+  .control-de-rango::-webkit-slider-thumb {
+    appearance: none;
+    pointer-events: auto;
+    box-sizing: border-box;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-top: calc((var(--spacing-objetivo) - 1.5rem) / 2);
+    border: 3px solid var(--color-carbon);
+    border-radius: 9999px;
+    background: var(--color-lima);
+    cursor: grab;
+  }
+
+  .control-de-rango::-moz-range-thumb {
+    pointer-events: auto;
+    box-sizing: border-box;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 3px solid var(--color-carbon);
+    border-radius: 9999px;
+    background: var(--color-lima);
+    cursor: grab;
+  }
+
+  .control-de-rango:focus-visible {
+    outline: none;
+  }
+
+  .control-de-rango:focus-visible::-webkit-slider-thumb {
+    outline: 3px solid var(--color-carbon);
+    outline-offset: 3px;
+  }
+
+  .control-de-rango:focus-visible::-moz-range-thumb {
+    outline: 3px solid var(--color-carbon);
+    outline-offset: 3px;
+  }
 }
 
-img {
-  display: block;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
 
-:root {
-  --lima: #d4fa38;
-  --carbon: #151515;
-  --blanco-calido: #f5f5f0;
-  --concreto: #e5e5e0;
-  --texto-secundario: #54544e;
-}
+  body {
+    background: var(--color-tiza);
+    color: var(--color-carbon);
+    font-family: var(--font-cuerpo);
+  }
 
-body {
-  background: var(--blanco-calido);
-  color: var(--carbon);
-  font-family: var(--fuente-cuerpo), sans-serif;
-}
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titulos);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+    line-height: 1;
+  }
 
-h1, h2, h3, .marca {
-  font-family: var(--fuente-titulos), sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.05em;
-  line-height: 1;
-}
+  /* Foco visible en todo elemento interactivo; usa el color del texto para
+     verse tanto sobre fondos claros como oscuros. */
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
+  }
 
-h2 {
-  font-size: clamp(2.5rem, 5vw, 4.75rem);
-}
+  /* Solo se anima transform y opacity; con esta preferencia, casi nada. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
 
-.contenedor {
-  width: min(1200px, calc(100% - 2 * clamp(16px, 4vw, 48px)));
-  margin-inline: auto;
-}
-
-.etiqueta {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-a:focus-visible {
-  outline: 3px solid currentColor;
-  outline-offset: 4px;
-}
-
-.barra {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
-  flex-wrap: wrap;
-}
-
-.marca {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  font-size: 2rem;
-  font-style: italic;
-}
-
-.marca svg {
-  width: 36px;
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
 }

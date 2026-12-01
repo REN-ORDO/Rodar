@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import ProveedorDelCarrito from "./components/carrito/ProveedorDelCarrito";
+import Encabezado from "./components/Encabezado";
+import PieDePagina from "./components/PieDePagina";
 import "./globals.css";
 
 const inter = localFont({
@@ -26,7 +29,23 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es" className={`${inter.variable} ${spaceGrotesk.variable}`}>
-      <body>{children}</body>
+      <body className="flex min-h-dvh flex-col">
+        <a
+          href="#contenido-principal"
+          className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-2 focus:rounded-control focus:bg-lima focus:px-4 focus:py-2 focus:text-carbon"
+        >
+          Saltar al contenido
+        </a>
+
+        {/* El carrito vive en el navegador: el proveedor comparte sus líneas y su panel con todo el sitio. */}
+        <ProveedorDelCarrito>
+          <Encabezado />
+          <main id="contenido-principal" className="flex-1">
+            {children}
+          </main>
+          <PieDePagina />
+        </ProveedorDelCarrito>
+      </body>
     </html>
   );
 }

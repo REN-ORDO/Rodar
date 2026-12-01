@@ -1,14 +1,13 @@
-import estilos from "./PieDePagina.module.css";
+import Contenedor from "@/app/components/ui/Contenedor";
+import Logotipo from "@/app/components/ui/Logotipo";
 
 export default function PieDePagina() {
   return (
-    <footer className={estilos.pie}>
-      <div className={`contenedor barra ${estilos.contenido}`}>
-        <a className={`marca ${estilos.marca}`} href="#inicio" aria-label="Rodar, volver al inicio">
-          rodar.
-        </a>
+    <footer className="bg-carbon text-tiza">
+      <Contenedor className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-6">
+        <Logotipo conIcono={false} etiquetaAccesible="Rodar, volver al inicio" className="text-lima" />
         <p>Siempre hay una nueva ruta.</p>
-      </div>
+      </Contenedor>
     </footer>
   );
 }
