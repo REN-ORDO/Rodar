@@ -11,7 +11,8 @@ Ejecuta los archivos en el editor SQL de Supabase (o con la CLI), en este orden.
 3. `migrations/0003_*.sql`
 4. `migrations/0004_*.sql`
 5. `migrations/0005_nombre_desde_google.sql`
-6. `seed.sql` (datos de ejemplo; solo en desarrollo)
+6. `migrations/0006_roles_de_usuario.sql`
+7. `seed.sql` (datos de ejemplo; solo en desarrollo)
 
 ## Qué contiene cada migración
 
@@ -22,10 +23,11 @@ Ejecuta los archivos en el editor SQL de Supabase (o con la CLI), en este orden.
 | `0003_*` (Alquiler) | Funciones `contar_unidades_libres(...)` y `crear_reserva(...)`: calculan fin y total en el servidor y asignan una unidad libre; el mismo `intento_id` devuelve la misma reserva. |
 | `0004_*` (Admin) | Funciones `admin_cambiar_estado_de_reserva`, `admin_cambiar_estado_de_unidad`, `admin_cambiar_existencias`, `admin_cambiar_publicacion` y `admin_obtener_indicadores`; todas verifican `es_administrador()`. |
 | `0005_nombre_desde_google` | Actualiza el trigger del perfil para tomar el nombre de `full_name` o `name`, que es lo que envía Google. |
+| `0006_roles_de_usuario` | Funciones `admin_listar_usuarios` (nombre, correo y rol) y `admin_cambiar_rol` (da o quita el rol de administrador); solo administradores, nadie cambia su propio rol y siempre queda al menos un administrador. |
 
 ## Crear el primer administrador
 
-El rol no se puede cambiar desde la aplicación (a propósito). Regístrate en la web y luego, en el editor SQL:
+El rol no se puede editar directamente (a propósito): solo lo cambia un administrador con `admin_cambiar_rol`, desde `/admin/usuarios`. Para el primero no hay quien lo ascienda. Regístrate en la web y luego, en el editor SQL:
 
 ```sql
 UPDATE public.perfiles
