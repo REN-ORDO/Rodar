@@ -1,6 +1,9 @@
 import { cargarOMostrarError } from "@/app/components/ui/cargarOMostrarError";
 import EstadoDeError from "@/app/components/ui/EstadoDeError";
+import BotonEnlace from "@/app/components/ui/BotonEnlace";
 import { obtenerPerfilActual, obtenerUsuarioActual } from "@/lib/datos/sesion";
+import { esAdministrador } from "@/lib/dominio/perfil";
+import { RUTAS } from "@/lib/dominio/rutas";
 import { actualizarNombre } from "@/app/cuenta/acciones";
 import BloqueDeCuenta from "./BloqueDeCuenta";
 import DatosDelPerfil from "./DatosDelPerfil";
@@ -31,6 +34,11 @@ export default async function SeccionDePerfil() {
           correo={usuario?.correo ?? null}
           accionDeActualizarNombre={actualizarNombre}
         />
+      )}
+      {esAdministrador(perfil) && (
+        <BotonEnlace href={RUTAS.admin} variante="secundario" className="mt-6">
+          Ir al panel de administración
+        </BotonEnlace>
       )}
     </BloqueDeCuenta>
   );

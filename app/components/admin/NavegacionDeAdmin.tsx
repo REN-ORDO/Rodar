@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Boxes, CalendarClock, LayoutDashboard, ReceiptText, type LucideIcon } from "lucide-react";
+import { Boxes, CalendarClock, LayoutDashboard, ReceiptText, Users, type LucideIcon } from "lucide-react";
 import Contenedor from "@/app/components/ui/Contenedor";
 import { unirClases } from "@/app/components/ui/unirClases";
 import { RUTAS } from "@/lib/dominio/rutas";
@@ -18,6 +18,7 @@ const ENLACES_DE_ADMIN: EnlaceDeAdmin[] = [
   { texto: "Inventario", href: RUTAS.adminInventario, Icono: Boxes },
   { texto: "Ventas", href: RUTAS.adminVentas, Icono: ReceiptText },
   { texto: "Reservas", href: RUTAS.adminReservas, Icono: CalendarClock },
+  { texto: "Usuarios", href: RUTAS.adminUsuarios, Icono: Users },
 ];
 
 /** "/admin" es la raíz de todas las demás: solo cuenta como actual si la ruta es exactamente esa. */
